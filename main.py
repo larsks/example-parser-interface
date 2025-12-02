@@ -1,14 +1,9 @@
 import argparse
 
 from coldpress import models
-from coldpress.parsers.base import BaseParser
-from coldpress.parsers.discovery import DiscoveryParser
-from coldpress.parsers.benchmark import BenchmarkParser
+from coldpress.parsers import load_parsers
 
-parsers: dict[str, BaseParser] = {
-    "discovery": DiscoveryParser(),
-    "benchmark": BenchmarkParser(),
-}
+parsers = load_parsers()
 
 
 class Args(argparse.Namespace):
